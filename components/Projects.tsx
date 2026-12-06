@@ -56,9 +56,9 @@ interface ProjectBase {
 interface FeaturedProject extends ProjectBase {
     prelaunch?: Prelaunch;
     frame: Frame;
-    /** A public page that shows the product working with no sign-in, such as a sample
-     *  report. Renders as a CTA beside "Live site", so a visitor who can't sign in still
-     *  sees real output. Scheme-qualified for the same reason as `Frame["url"]`. */
+    /** A public page a visitor can open with no sign-in, such as a sample report or a
+     *  methodology page. Renders as a CTA beside "Live site", so a visitor who can't sign in
+     *  still sees something real. Scheme-qualified for the same reason as `Frame["url"]`. */
     sample?: { label: string; url: `https://${string}` };
 }
 
@@ -88,10 +88,11 @@ interface ShippedApp {
     tile: string;
 }
 
-// Recruiter-facing copy: a hook, then four bullets. The first three are Rohan's own words from his
-// 2025 résumé, corrected only where the code disagreed (SikhAI has no retrieval step; the Coach has
-// never measured eye contact or pacing); the fourth is a feature built since. Every claim traces to
-// the project's code, README, or store listing — interviewers will ask about each one.
+// Recruiter-facing copy: a hook, then four bullets. On the Coach and SikhAI, the first three are
+// Rohan's own words from his 2025 résumé, corrected only where the code disagreed (SikhAI has no
+// retrieval step; the Coach has never measured eye contact or pacing); the fourth is a feature built
+// since. PitchSense's are new for its launch (Dec 2026). Every claim traces to the project's code,
+// README, or store listing — interviewers will ask about each one.
 const FEATURED: FeaturedProject[] = [
     {
         title: "Behavioral Interview Coach",
@@ -142,6 +143,39 @@ const FEATURED: FeaturedProject[] = [
         // (joining or hosting a seva needs Google), so "Live site" is the one-click look.
         source: "https://github.com/rohan1234usa/sikh-ai",
         glow: "#F59E0B",
+    },
+    {
+        // Launched Dec 2026; third, after Rohan's own projects, at his request. An Imentiv product
+        // built as an employee: he led it and wrote about two-thirds of it, so the context line says
+        // "lead engineer" and the teammates are named. The bullets name only his parts. Abhinav's
+        // valence-arousal pipeline, storage and job queue, and Inderjeet's sign-in and deploy, stay
+        // out. Wording rules, checked against Imentiv_Pitch_Analysis origin/main on 2026-12-06:
+        // - Only three of the six delivery measures (positive tone, energy, steadiness) are read
+        //   against the speaker's own baseline. That baseline is the whole call's median, so never
+        //   call it "resting".
+        // - The AI coach is Imentiv Insights, not Gemini (Gemini is dead config there). It also
+        //   sees the video, so never say it answers "only" from the numbers.
+        // - The repo calls the host "dev ACA", but it is the only deployment. Say "live", never
+        //   "production".
+        // No `source`: the repo is Imentiv's and private.
+        title: "PitchSense",
+        kind: "Full-stack · Emotion AI",
+        context: "Imentiv AI · 2026 · lead engineer",
+        collaborators: [{ name: "Abhinav Satheesh" }, { name: "Inderjeet Singh" }],
+        summary:
+            "Imentiv’s sales-call analysis platform, with three views of one call: Pitch Coach shows a rep how their delivery came across, Reaction follows how a listener took it moment by moment, and Full Call shows where the two moved together.",
+        highlights: [
+            "Architected one FastAPI pipeline behind all three products: a scope flag turns the same analysis into Pitch Coach, Reaction, or Full Call, and Full Call takes one recording, two separate ones, or a gallery call with up to eight listeners.",
+            "Built the delivery layer: six measures, with tone, energy, and steadiness read against the speaker’s own baseline, so a reserved rep isn’t graded on a showman’s scale.",
+            "Rebuilt the scoring to count only what was observed: every score carries a likely range, says “not enough data” instead of guessing, and is labeled on a public Methodology page by how far it has been checked.",
+            "Grounded the coaching in measurement: every risk cites a measured value, either a score with its range or a rate counted from the transcript (fillers, hedges, pace, pauses), and the AI coach is told to treat that read as the authoritative record.",
+        ],
+        tech: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "AWS S3", "Docker", "Imentiv API"],
+        frame: { kind: "site", url: "https://pitch-coach.imentiv.ai/", shot: "/images/projects/pitchsense.webp" },
+        // No public sample report exists, and signing in needs an Imentiv account. The Methodology
+        // page is public and shows how every score is built and how far each has been checked.
+        sample: { label: "Methodology", url: "https://pitch-coach.imentiv.ai/methodology" },
+        glow: "#2DD4BF",
     },
 ];
 
@@ -245,23 +279,6 @@ const BUILDING: BuildingProject[] = [
         ],
         tech: ["Python", "Imentiv API", "Speech-to-Text", "Embeddings"],
         glow: "#EC5F8A",
-    },
-    {
-        title: "Pitch Coach",
-        kind: "Full-stack · Emotion AI",
-        context: "Imentiv AI · 2026",
-        stage: "Just released",
-        room: "the sales call",
-        visual: "pitch",
-        summary:
-            "Delivery coach for sales reps, designed measurement-first: the pipeline computes the evidence, and the AI is only allowed to explain it.",
-        highlights: [
-            "Grounded by design: every risk cites a number counted from the transcript, and the coach answers only from the computed timeline.",
-            "Six delivery constructs are normalized against the speaker's own resting baseline, so a reserved rep is never graded on a showman's scale.",
-            "One FastAPI pipeline serves three products: a scope flag turns the same analysis into Pitch Coach, Reaction, or Full Call.",
-        ],
-        tech: ["Python", "FastAPI", "Next.js", "PostgreSQL", "AWS S3", "Gemini", "Imentiv API"],
-        glow: "#2DD4BF",
     },
     {
         title: "Clarity",

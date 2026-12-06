@@ -17,7 +17,7 @@ import { DURATION, EASE_OUT_QUAD, VIEWPORT } from "./motion/tokens";
  * every subpath — so a multi-subpath path "draws" all its pieces at once and finishes in a
  * fraction of the duration. Those marks use `fade`; only single-subpath strokes use `draw`.
  */
-export type BuildingVisualKind = "dissonance" | "scene" | "pitch" | "clarity";
+export type BuildingVisualKind = "dissonance" | "scene" | "clarity";
 
 // Fixed inks — the frame body is #0B0B0F in both themes, so white alphas are safe.
 const HI = "rgba(255,255,255,0.85)";
@@ -131,77 +131,6 @@ const SceneVisual = ({ glow, reduce }: { glow: string; reduce: boolean }) => {
     );
 };
 
-/* ── Pitch Coach ────────────────────────────────────────────────────────────
-   Six constructs, each read against that speaker's own resting baseline —
-   the tick is the point of the whole picture, so it lands before the bar.     */
-const CONSTRUCTS: { label: string; value: number; baseline: number }[] = [
-    { label: "CONFIDENCE", value: 0.74, baseline: 0.56 },
-    { label: "PRESENCE", value: 0.52, baseline: 0.64 },
-    { label: "CLARITY", value: 0.82, baseline: 0.6 },
-    { label: "COMPOSURE", value: 0.47, baseline: 0.55 },
-    { label: "EXPRESSIVENESS", value: 0.69, baseline: 0.5 },
-    { label: "AUTHENTICITY", value: 0.78, baseline: 0.7 },
-];
-
-const TRACK_X = 116;
-const TRACK_W = 188;
-
-const PitchVisual = ({ glow, reduce }: { glow: string; reduce: boolean }) => {
-    const drawBar = draw(reduce, 0.9);
-    const drawDelta = draw(reduce, 0.5);
-    const f = fade(reduce);
-    return (
-        <Svg>
-            {/* Legend */}
-            <path d="M232 14V26" stroke={HI} strokeWidth={1.5} />
-            <text x={304} y={23} fill={MID} textAnchor="end" fontSize={7.5} letterSpacing="0.06em">YOUR BASELINE</text>
-
-            {CONSTRUCTS.map((c, i) => {
-                const y = 42 + 22 * i;
-                const vx = Math.round(TRACK_X + c.value * TRACK_W);
-                const bx = Math.round(TRACK_X + c.baseline * TRACK_W);
-                const above = vx >= bx;
-                return (
-                    <g key={c.label}>
-                        <text x={108} y={y + 3} fill={MID} textAnchor="end" {...LABEL}>{c.label}</text>
-                        <path d={`M${TRACK_X} ${y}H${TRACK_X + TRACK_W}`} stroke={GRID} strokeWidth={6} strokeLinecap="round" />
-                        <motion.path
-                            d={`M${TRACK_X} ${y}H${vx}`}
-                            stroke={glow}
-                            strokeOpacity={0.45}
-                            strokeWidth={6}
-                            strokeLinecap="round"
-                            variants={drawBar}
-                            custom={0.35 + 0.07 * i}
-                        />
-                        {/* Distance from this speaker's own normal — the reading that matters.
-                            Skipped when the two coincide: a zero-length path with a round cap
-                            paints a dot, which is the one case that should show nothing. */}
-                        {vx !== bx && (
-                            <motion.path
-                                d={`M${Math.min(vx, bx)} ${y}H${Math.max(vx, bx)}`}
-                                stroke={above ? glow : HI}
-                                strokeOpacity={above ? 1 : 0.4}
-                                strokeWidth={above ? 6 : 2}
-                                strokeLinecap="round"
-                                variants={drawDelta}
-                                custom={0.95 + 0.07 * i}
-                            />
-                        )}
-                        <motion.path
-                            d={`M${bx} ${y - 7}V${y + 7}`}
-                            stroke={HI}
-                            strokeWidth={1.5}
-                            variants={f}
-                            custom={0.1 + 0.04 * i}
-                        />
-                    </g>
-                );
-            })}
-        </Svg>
-    );
-};
-
 /* ── Clarity ────────────────────────────────────────────────────────────────
    Three channels fused into one read — and a bracket around the only one a
    text-only model ever gets to see.                                           */
@@ -310,8 +239,6 @@ export const BuildingVisual = ({ kind, glow }: { kind: BuildingVisualKind; glow:
             return <DissonanceVisual glow={glow} reduce={reduce} />;
         case "scene":
             return <SceneVisual glow={glow} reduce={reduce} />;
-        case "pitch":
-            return <PitchVisual glow={glow} reduce={reduce} />;
         case "clarity":
             return <ClarityVisual glow={glow} reduce={reduce} />;
         default: {
