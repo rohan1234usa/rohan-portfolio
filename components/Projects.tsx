@@ -146,17 +146,17 @@ const FEATURED: FeaturedProject[] = [
     },
     {
         // Launched Dec 2026; third, after Rohan's own projects, at his request. An Imentiv product
-        // built as an employee: he led it and wrote about two-thirds of it, so the context line says
-        // "lead engineer" and the teammates are named. The bullets name only his parts. Abhinav's
-        // valence-arousal pipeline, storage and job queue, and Inderjeet's sign-in and deploy, stay
-        // out. Wording rules, checked against Imentiv_Pitch_Analysis origin/main on 2026-12-06:
+        // built as an employee: he led it and wrote most of it, so the context line says "lead
+        // engineer" and the teammates are named. The bullets name only his parts. Abhinav's emotion
+        // pipeline, storage and job queue, and Inderjeet's sign-in and deploy, stay out.
+        // Wording rules, checked against the PitchSense code on 2026-12-06:
         // - Only three of the six delivery measures (positive tone, energy, steadiness) are read
         //   against the speaker's own baseline. That baseline is the whole call's median, so never
         //   call it "resting".
-        // - The AI coach is Imentiv Insights, not Gemini (Gemini is dead config there). It also
-        //   sees the video, so never say it answers "only" from the numbers.
-        // - The repo calls the host "dev ACA", but it is the only deployment. Say "live", never
-        //   "production".
+        // - The AI coach is Imentiv Insights, and it also sees the video, so never say it answers
+        //   "only" from the numbers. PitchSense doesn't use Gemini, so keep Gemini off the chips.
+        // - A gallery call can hold more people, but only eight listeners are scored.
+        // - Say "live", never "production".
         // No `source`: the repo is Imentiv's and private.
         title: "PitchSense",
         kind: "Full-stack · Emotion AI",
@@ -165,7 +165,7 @@ const FEATURED: FeaturedProject[] = [
         summary:
             "Imentiv’s sales-call analysis platform, with three views of one call: Pitch Coach shows a rep how their delivery came across, Reaction follows how a listener took it moment by moment, and Full Call shows where the two moved together.",
         highlights: [
-            "Architected one FastAPI pipeline behind all three products: a scope flag turns the same analysis into Pitch Coach, Reaction, or Full Call, and Full Call takes one recording, two separate ones, or a gallery call with up to eight listeners.",
+            "Architected one FastAPI pipeline behind all three products: a scope flag turns the same analysis into Pitch Coach, Reaction, or Full Call, and Full Call takes one recording, two separate ones, or a gallery call, scoring up to eight listeners.",
             "Built the delivery layer: six measures, with tone, energy, and steadiness read against the speaker’s own baseline, so a reserved rep isn’t graded on a showman’s scale.",
             "Rebuilt the scoring to count only what was observed: every score carries a likely range, says “not enough data” instead of guessing, and is labeled on a public Methodology page by how far it has been checked.",
             "Grounded the coaching in measurement: every risk cites a measured value, either a score with its range or a rate counted from the transcript (fillers, hedges, pace, pauses), and the AI coach is told to treat that read as the authoritative record.",
@@ -236,8 +236,10 @@ const BUILDING_LEAD: FeaturedProject[] = [{
 // 2. Move the entry into FEATURED above, add `frame: { kind: "site", url, shot }` (or
 //    `{ kind: "mark", src }` for a store-only app), and delete every field `BuildingProject`
 //    adds — read them off the interface, since tsc names only one leftover per compile.
-//    Keep `context` and `collaborators` — featured rows render them too.
+//    Keep `context` and `collaborators` — featured rows render them too. Then delete its motif
+//    and its `BuildingVisualKind` from BuildingVisuals.tsx: an unused motif still compiles.
 // 3. Re-tighten the bullets to what shipped, and credit collaborators before it goes public.
+//    Re-read the project's Experience.tsx bullet as well.
 // 4. `npx tsc --noEmit` — a FEATURED entry without a `frame`, or one still carrying
 //    building-only fields, does not compile. Mirror the change in README.md.
 // The intro sentence counts the band and lists each `room`, so it re-words itself.
