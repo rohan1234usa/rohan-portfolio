@@ -147,8 +147,8 @@ const FEATURED: FeaturedProject[] = [
     {
         // Launched Dec 2026; third, after Rohan's own projects, at his request. An Imentiv product
         // built as an employee: he led it and wrote most of it, so the context line says "lead
-        // engineer" and the teammates are named. The bullets name only his parts. Abhinav's emotion
-        // pipeline, storage and job queue, and Inderjeet's sign-in and deploy, stay out.
+        // engineer". No teammate line, at his request. The bullets still name only his parts: the
+        // teammates' emotion pipeline, storage and job queue, sign-in and deploy stay out.
         // Wording rules, checked against the PitchSense code on 2026-12-06:
         // - Only three of the six delivery measures (positive tone, energy, steadiness) are read
         //   against the speaker's own baseline. That baseline is the whole call's median, so never
@@ -161,7 +161,6 @@ const FEATURED: FeaturedProject[] = [
         title: "PitchSense",
         kind: "Full-stack · Emotion AI",
         context: "Imentiv AI · 2026 · lead engineer",
-        collaborators: [{ name: "Abhinav Satheesh" }, { name: "Inderjeet Singh" }],
         summary:
             "Imentiv’s sales-call analysis platform, with three views of one call: Pitch Coach shows a rep how their delivery came across, Reaction follows how a listener took it moment by moment, and Full Call shows where the two moved together.",
         highlights: [
