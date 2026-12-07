@@ -97,7 +97,9 @@ const EXPERIENCE: JobProps[] = [
             // Mirrors the résumé's Imentiv block (2026-11-18): Dissonance AI leads, then its validation
             // method, PitchSense, and SceneSense. Dissonance AI is a review aid, never a lie detector, and
             // its validation harness is built but not yet run, so claim the method and no results.
-            "Built Dissonance AI solo, from brief to a tested build in seven weeks: an analysis tool that supports investigators reviewing recorded interviews. Not a lie detector: each flag is a prompt for a named reviewer, never a verdict.",
+            // Dec 2026 launch: "from brief to a tested build in seven weeks" came out at Rohan's
+            // request, so this bullet is now shorter than the résumé's until Overleaf matches.
+            "Built Dissonance AI solo: an analysis tool that supports investigators reviewing recorded interviews. Not a lie detector: each flag is a prompt for a named reviewer, never a verdict.",
             "Took a research-based approach: built a validation harness that checks each measured signal against human-coded ground truth (a 121-clip courtroom corpus), with outcome labels sealed and pass bars fixed before any run.",
             "Led PitchSense from brief to release: Imentiv’s sales-call intelligence platform, with three products on one FastAPI + Next.js pipeline — Pitch Coach sharpens a rep’s delivery, Reaction reads the audience, and Full Call shows how one moves the other.",
             "Built SceneSense, an AI acting coach: it maps each line’s emotional intent, then scores a take’s face, voice, and words against it with Imentiv’s video, real-time, and Insights APIs, telling a choice from a dropped line."

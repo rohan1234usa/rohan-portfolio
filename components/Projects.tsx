@@ -88,11 +88,11 @@ interface ShippedApp {
     tile: string;
 }
 
-// Recruiter-facing copy: a hook, then four bullets. On the Coach and SikhAI, the first three are
-// Rohan's own words from his 2025 résumé, corrected only where the code disagreed (SikhAI has no
-// retrieval step; the Coach has never measured eye contact or pacing); the fourth is a feature built
-// since. PitchSense's are new for its launch (Dec 2026). Every claim traces to the project's code,
-// README, or store listing — interviewers will ask about each one.
+// Recruiter-facing copy: a hook, then three or four bullets. On the Coach and SikhAI, the first
+// three are Rohan's own words from his 2025 résumé, corrected only where the code disagreed (SikhAI
+// has no retrieval step; the Coach has never measured eye contact or pacing); the fourth is a
+// feature built since. Dissonance AI's and PitchSense's are new for their launches (Dec 2026). Every
+// claim traces to the project's code, README, or store listing — interviewers will ask about each one.
 const FEATURED: FeaturedProject[] = [
     {
         title: "Behavioral Interview Coach",
@@ -145,7 +145,33 @@ const FEATURED: FeaturedProject[] = [
         glow: "#F59E0B",
     },
     {
-        // Launched Dec 2026; third, after Rohan's own projects, at his request. An Imentiv product
+        // Launched Dec 2026 at https://dissonance.imentiv.ai/; third, after Rohan's own projects and
+        // ahead of PitchSense, at his request. An Imentiv product he designed and built as an
+        // employee, so the context line says so; no teammate is named, at his choice.
+        // The wording matters: it is a review aid that supports investigations, never a lie detector
+        // or "deception detection". The public site is a demo on synthetic sample interviews (its own
+        // footer says so), and the validation harness is built but not run (Dec 2026), so the card
+        // describes the method, not results. Say "live", never "production".
+        // No `source`: the repo is Imentiv's and private.
+        title: "Dissonance AI",
+        kind: "Full-stack · Multimodal AI",
+        context: "Imentiv AI · 2026 · designed and built",
+        summary:
+            "An analysis tool that supports investigators reviewing recorded interviews. It marks the moments where face, voice, words, and speech timing move away from a person’s own baseline, and points the reviewer to what was being said. It is not a lie detector. The live demo runs on synthetic sample interviews.",
+        highlights: [
+            "Signals, not verdicts: a flag’s strength is the number of independent channels that agree, never a probability, and every flag is a prompt for a named reviewer who makes the decision.",
+            "Research-based from the start: a validation harness checks each measured signal against human-coded ground truth, a 121-clip courtroom corpus, with outcome labels sealed and pass bars fixed before any run.",
+            "Written for scrutiny: a compliance gate before any session, a hash-chained audit log of every action, and a report built on the assumption that opposing counsel will read it.",
+        ],
+        tech: ["TypeScript", "React", "Node.js", "Claude", "Imentiv API", "Playwright"],
+        frame: { kind: "site", url: "https://dissonance.imentiv.ai/", shot: "/images/projects/dissonance-ai.webp" },
+        // The demo opens with no sign-in; the Methodology page shows how every flag is built and
+        // where its limits are.
+        sample: { label: "Methodology", url: "https://dissonance.imentiv.ai/methodology" },
+        glow: "#F2B84B",
+    },
+    {
+        // Launched Dec 2026; fourth, after Dissonance AI, at Rohan's request. An Imentiv product
         // built as an employee: he led it and wrote most of it, so the context line says "lead
         // engineer". No teammate line, at his request. The bullets still name only his parts: the
         // teammates' emotion pipeline, storage and job queue, sign-in and deploy stay out.
@@ -244,27 +270,6 @@ const BUILDING_LEAD: FeaturedProject[] = [{
 // The intro sentence counts the band and lists each `room`, so it re-words itself.
 const BUILDING: BuildingProject[] = [
     {
-        // First in the band, directly under the Merge Campus lead, at Rohan's request (2026-11-18).
-        // The wording matters: it is a review aid that supports investigations, never a lie detector
-        // or "deception detection", and it has run only on synthetic interviews and a fake vendor.
-        // Its validation harness is built but not run, so the card describes the method, not results.
-        title: "Dissonance AI",
-        kind: "Full-stack · Multimodal AI",
-        context: "Imentiv AI · 2026",
-        stage: "Tested build",
-        room: "the investigative interview",
-        visual: "dissonance",
-        summary:
-            "An analysis tool that supports investigators reviewing recorded interviews. It marks the moments where face, voice, words, and speech timing move away from a person’s own baseline, and points the reviewer to what was being said. It is not a lie detector.",
-        highlights: [
-            "Signals, not verdicts: a flag’s strength is the number of independent channels that agree, never a probability, and every flag is a prompt for a named reviewer who makes the decision.",
-            "Research-based from the start: a validation harness checks each measured signal against human-coded ground truth, a 121-clip courtroom corpus, with outcome labels sealed and pass bars fixed before any run.",
-            "Written for scrutiny: a compliance gate before any session, a hash-chained audit log of every action, and a report built on the assumption that opposing counsel will read it.",
-        ],
-        tech: ["TypeScript", "React", "Node.js", "Claude", "Imentiv API", "Playwright"],
-        glow: "#F2B84B",
-    },
-    {
         title: "SceneSense",
         kind: "0→1 Product · Multimodal AI",
         context: "Imentiv AI · 2026",
@@ -306,7 +311,7 @@ const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
 
 // Built from the rows beneath it so the count and the rooms cannot drift. The lead is
 // introduced separately: "delivery is a signal you can measure" is the thesis the other
-// three share, and it is not true of Merge Campus, so it is not claimed over it.
+// rows share, and it is not true of Merge Campus, so it is not claimed over it.
 const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
 const HAS_LEAD = BUILDING_LEAD.length > 0;
 const LEAD_TITLE = BUILDING_LEAD[0]?.title ?? "";
