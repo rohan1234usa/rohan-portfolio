@@ -11,14 +11,7 @@ import { AvailabilityBadge } from "./Availability";
 import { HOME_EVENT, lockScroll, scrollToTop, unlockScroll } from "./SmoothScrollProvider";
 import { EASE_OUT_QUAD } from "./motion/tokens";
 import { LINKS } from "@/lib/links";
-
-const SECTIONS = [
-    { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
-    { id: "education", label: "Education" },
-    { id: "contact", label: "Contact" },
-];
+import { SECTIONS } from "@/lib/sections";
 
 const QUICK_LINKS = [
     { label: "Resume", href: LINKS.resume, Icon: FileText, external: true },
@@ -119,7 +112,8 @@ export const Navbar = () => {
                     </Link>
 
                     <div className="flex gap-2 md:gap-4 items-center">
-                        <div className="hidden md:flex gap-6 mr-2 text-sm font-medium text-fg-soft">
+                        {/* gap-4 below lg: at 768–1023px the container is 720px wide, and six links at gap-6 overrun it. */}
+                        <div className="hidden md:flex gap-4 lg:gap-6 mr-2 text-sm font-medium text-fg-soft">
                             {SECTIONS.map((s) => (
                                 <a key={s.id} href={`#${s.id}`} className="hover:text-accent transition-colors">
                                     {s.label}

@@ -1,15 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const SECTIONS = [
-    { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
-    { id: "education", label: "Education" },
-    { id: "research", label: "Research" },
-    { id: "contact", label: "Contact" },
-];
+import { SECTIONS } from "@/lib/sections";
 
 export const SectionRail = () => {
     const [activeId, setActiveId] = useState<string | null>(null);
@@ -59,7 +51,7 @@ export const SectionRail = () => {
 
     // From 1080px only. The sections' text column (max-w-5xl, px-6) ends at 50vw + 488px and
     // the dots start at 100vw − 36px, so narrower than that they overlap it — and from md up
-    // the navbar carries every section link but Research. `invisible`, not just
+    // the navbar carries every section link, so nothing is lost. `invisible`, not just
     // transparent, so the hidden rail also leaves the tab order.
     return (
         <nav
