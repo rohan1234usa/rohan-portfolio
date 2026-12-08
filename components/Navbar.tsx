@@ -92,11 +92,15 @@ export const Navbar = () => {
 
     return (
         <header ref={headerRef}>
+            {/* At the top of the page the bar is see-through, but the open menu is taller than short phones
+                and scrolls under it, so the bar turns solid while the menu is open. */}
             <nav
                 aria-label="Primary"
                 className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled
                     ? "bg-bg/85 backdrop-blur-md shadow-sm py-3 border-b border-line"
-                    : "bg-transparent py-5"
+                    : menuOpen
+                        ? "bg-bg py-5"
+                        : "bg-transparent py-5"
                     }`}
             >
                 <div className="container mx-auto px-6 flex justify-between items-center">
@@ -112,7 +116,8 @@ export const Navbar = () => {
                     </Link>
 
                     <div className="flex gap-2 md:gap-4 items-center">
-                        {/* gap-4 below lg: at 768–1023px the container is 720px wide, and six links at gap-6 overrun it. */}
+                        {/* gap-4 below lg: at 768–1023px the row is 720px wide, and six links at gap-6 overrun it by
+                            24px. gap-4 leaves about 16px spare; from lg up gap-6 leaves 230px or more. */}
                         <div className="hidden md:flex gap-4 lg:gap-6 mr-2 text-sm font-medium text-fg-soft">
                             {SECTIONS.map((s) => (
                                 <a key={s.id} href={`#${s.id}`} className="hover:text-accent transition-colors">
