@@ -164,11 +164,12 @@ const EXPERIENCE: JobProps[] = [
     },
     {
         // Listed under Imentiv AI since Dec 2026, at Rohan's request; it used to read Asterbyte Software
-        // Systems, Imentiv's affiliate. The 2022 Android role below stays with Asterbyte.
+        // Systems, Imentiv's affiliate. The 2022 Android role below stays with Asterbyte. Its location
+        // matches the other Imentiv rows (it used to read "Remote"), also at Rohan's request.
         company: "Imentiv AI",
         role: "Software Engineer Intern",
         date: "June 2023 – Aug 2023",
-        location: "Remote",
+        location: "Cupertino, CA",
         url: "https://www.imentiv.ai",
         points: [
             "Designed and implemented a machine learning solution for emotion detection on human faces in videos and images.",
