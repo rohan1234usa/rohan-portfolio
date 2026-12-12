@@ -42,6 +42,10 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# --- Private originals ---
+# UCI's own transcript export carries the student ID, and this repo is public.
+Unofficial Transcript*.pdf
+
 # --- System & Misc ---
 .DS_Store
 *.pem
