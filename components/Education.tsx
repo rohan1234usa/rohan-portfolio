@@ -2,7 +2,8 @@
 
 import { ReactNode, useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, BookOpen, BadgeCheck, ChevronDown, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Award, BookOpen, BadgeCheck, ChevronDown, FileText, GraduationCap } from "lucide-react";
+import { LINKS } from "@/lib/links";
 import { Reveal } from "./motion/Reveal";
 import { StaggerGroup, StaggerItem } from "./motion/StaggerGroup";
 import { DURATION, EASE_OUT_QUAD, STAGGER, VIEWPORT } from "./motion/tokens";
@@ -24,8 +25,14 @@ const COURSES = [
     { code: "MATH 3A", name: "Linear Algebra" },
 ];
 
-// The plain outlined pill: the UCI card's GPA and the "Up next" card's status.
-const OUTLINE_PILL = "inline-flex items-center gap-2 px-4 py-2 border border-line text-sm font-medium text-fg-soft self-start md:self-auto";
+// The header's pills. Outlined: a plain fact or document, such as the GPA, the transcript or the "Up next"
+// status. Filled: an honor or a certification, led by its icon.
+const PILL = "inline-flex items-center gap-2 px-4 py-2 border border-line text-sm font-medium";
+const OUTLINE_PILL = `${PILL} text-fg-soft`;
+const FILLED_PILL = `${PILL} bg-bg-subtle text-fg`;
+
+// The public record of the Google Cloud certification. It expires on Dec 27, 2028.
+const GENAI_LEADER_BADGE = "https://www.credly.com/badges/86429631-20b2-48ee-80ac-36a469302923";
 
 interface PlannedStudy {
     /** Sits where a school's name goes. */
@@ -121,6 +128,24 @@ interface SchoolCardProps {
 }
 
 type SchoolHeaderProps = Pick<SchoolCardProps, "school" | "degree" | "specialization" | "meta" | "pills">;
+
+/** A pill that opens its proof in a new tab, with the Research cards' arrow and hover. `hint` tells screen
+ *  readers where it goes, since the label names the achievement or document and not the destination. */
+const PillLink = ({ href, className, hint, children }: { href: string; className: string; hint: string; children: ReactNode }) => (
+    <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`group ${className} hover:border-accent/50 hover:text-accent outline-hidden focus-visible:ring-2 focus-visible:ring-accent`}
+    >
+        {children}
+        <span className="sr-only">: {hint}, opens in a new tab</span>
+        <ArrowUpRight
+            size={14}
+            className="shrink-0 text-fg-muted group-hover:text-accent transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
+    </a>
+);
 
 /** The header every Education card shares: school, degree and dates on the left, pills on the right. */
 const SchoolHeader = ({ school, degree, specialization, meta, pills }: SchoolHeaderProps) => (
@@ -253,21 +278,27 @@ export const Education = () => (
                         <>
                             {/* GPA pill */}
                             <div className={OUTLINE_PILL}>
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent-warm flex-shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent-warm shrink-0" />
                                 GPA 3.92
                             </div>
 
                             {/* Dean's Honor List pill */}
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-bg-subtle border border-line text-sm font-medium text-fg self-start md:self-auto">
-                                <Award size={14} className="text-accent-warm flex-shrink-0" />
+                            <div className={FILLED_PILL}>
+                                <Award size={14} className="text-accent-warm shrink-0" />
                                 Dean&apos;s Honor List — All Quarters
                             </div>
 
+                            {/* Transcript pill: backs up the two before it, quarter by quarter */}
+                            <PillLink href={LINKS.transcript} className={OUTLINE_PILL} hint="PDF">
+                                <FileText size={14} className="text-accent-warm shrink-0" />
+                                Unofficial transcript
+                            </PillLink>
+
                             {/* Certification pill */}
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-bg-subtle border border-line text-sm font-medium text-fg self-start md:self-auto">
-                                <BadgeCheck size={14} className="text-accent-warm flex-shrink-0" />
+                            <PillLink href={GENAI_LEADER_BADGE} className={FILLED_PILL} hint="badge on Credly">
+                                <BadgeCheck size={14} className="text-accent-warm shrink-0" />
                                 Google Cloud Generative AI Leader
-                            </div>
+                            </PillLink>
                         </>
                     }
                     label="Relevant Coursework"
@@ -301,6 +332,13 @@ export const Education = () => (
                     school="Monta Vista High School"
                     degree="High School Diploma"
                     meta="2020 – 2024 · Cupertino, CA"
+                    pills={
+                        // College Board's award for averaging 3.5 or more with at least five scores of 3 or higher
+                        <div className={FILLED_PILL}>
+                            <Award size={14} className="text-accent-warm shrink-0" />
+                            AP Scholar with Distinction
+                        </div>
+                    }
                     label="AP Coursework"
                     count={AP_COUNT}
                     teaser={AP_TEASER}
