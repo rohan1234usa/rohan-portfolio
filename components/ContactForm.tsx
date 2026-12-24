@@ -5,23 +5,21 @@ import { motion } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { StaggerGroup, StaggerItem } from "./motion/StaggerGroup";
 import { Magnetic } from "./motion/Magnetic";
+import { EMAIL_MAX, isEmail, MESSAGE_MAX, NAME_MAX } from "@/lib/contact";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Field = "name" | "email" | "message";
 type FieldErrors = Partial<Record<Field, string>>;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MESSAGE_MAX = 5000;
-
 function validateField(field: Field, value: string): string | undefined {
     const v = value.trim();
     if (field === "name") {
         if (!v) return "Please enter your name.";
-        if (v.length > 200) return "Name is too long.";
+        if (v.length > NAME_MAX) return "Name is too long.";
     }
     if (field === "email") {
         if (!v) return "Please enter your email.";
-        if (!EMAIL_RE.test(v)) return "Please enter a valid email address.";
+        if (!isEmail(v)) return "Please enter a valid email address.";
     }
     if (field === "message") {
         if (!v) return "Please enter a message.";
@@ -160,7 +158,7 @@ export const ContactForm = () => {
                             type="text"
                             name="name"
                             required
-                            maxLength={200}
+                            maxLength={NAME_MAX}
                             disabled={disabled}
                             value={values.name}
                             onChange={handleChange}
@@ -184,6 +182,7 @@ export const ContactForm = () => {
                             type="email"
                             name="email"
                             required
+                            maxLength={EMAIL_MAX}
                             disabled={disabled}
                             value={values.email}
                             onChange={handleChange}
