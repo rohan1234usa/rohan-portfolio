@@ -4,8 +4,9 @@ import type { NextConfig } from "next";
 // into every prerendered page; dropping 'unsafe-inline' takes a nonce, and so a server render per visit.
 const CSP = [
   "default-src 'self'",
-  // React's development build needs eval for its error overlay.
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  // Development only: React's error overlay needs eval, and Vercel Analytics loads a debug script from its own
+  // host. In production the analytics script comes from this site.
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "object-src 'none'",
