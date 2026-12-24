@@ -14,6 +14,11 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// Vercel adds its comment toolbar, from its own host, to preview deployments. There the policy only logs what it
+// would block, so the toolbar works and a real violation still shows up in the console.
+const CSP_HEADER =
+  process.env.VERCEL_ENV === "preview" ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
+
 const nextConfig: NextConfig = {
   // Keep `next dev` from writing an AGENTS.md of instructions for AI tools into this repo.
   agentRules: false,
@@ -31,7 +36,7 @@ const nextConfig: NextConfig = {
       {
         // Not the PDFs: browsers show those in a viewer of their own, which a page's policy can break.
         source: "/((?!.*\\.pdf$).*)",
-        headers: [{ key: "Content-Security-Policy", value: CSP }],
+        headers: [{ key: CSP_HEADER, value: CSP }],
       },
       // The transcript is for people already reading the Education card, so search engines are asked not to
       // list the PDF when someone looks up Rohan's name.
