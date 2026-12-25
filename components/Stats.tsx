@@ -11,7 +11,7 @@ interface Stat {
 const STATS: Stat[] = [
     { value: "3+", label: "Shipped Products" },
     { value: "2", label: "Publications" },
-    { value: "3.92", label: "GPA at UC Irvine" },
+    { value: "3.93", label: "GPA at UC Irvine" },
     { value: "4+", label: "Years in ML/CV" },
 ];
 

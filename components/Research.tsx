@@ -48,7 +48,7 @@ const CURRENT: CurrentResearch[] = [
         byline: `Undergraduate researcher, advised by ${UCI_LAB.advisor}`,
         place: UCI_LAB.place,
         date: UCI_LAB.date,
-        note: "Building research tools with the lab’s PhD students; project details stay within the lab for now.",
+        note: "Building research tools with the lab’s PhD students, for credit in Fall 2026 (CS 199); project details stay within the lab for now.",
         link: UCI_LAB.advisorPage,
         linkHint: `${UCI_LAB.advisor}’s faculty page`,
     },

@@ -6,23 +6,52 @@ import { ArrowUpRight, Award, BookOpen, BadgeCheck, ChevronDown, FileText, Gradu
 import { LINKS } from "@/lib/links";
 import { Reveal } from "./motion/Reveal";
 import { StaggerGroup, StaggerItem } from "./motion/StaggerGroup";
-import { DURATION, EASE_OUT_QUAD, STAGGER, VIEWPORT } from "./motion/tokens";
+import { DURATION, EASE_OUT_QUAD, VIEWPORT } from "./motion/tokens";
 import { useReducedMotionSafe } from "./motion/useReducedMotionSafe";
 import { PingDot } from "./PingDot";
 
-const COURSES = [
-    { code: "CS 171", name: "Artificial Intelligence" },
-    { code: "CS 178", name: "Machine/Data Mining" },
-    { code: "CS 177", name: "Probability in CS" },
-    { code: "CS 121", name: "Information Retrieval" },
-    { code: "CS 161", name: "Algorithm Design & Analysis" },
-    { code: "CS 122A", name: "Data Management" },
-    { code: "CS 143A", name: "Operating Systems" },
-    { code: "ICS 46", name: "Data Structures & Analysis" },
-    { code: "ICS 45C", name: "Programming in C/C++" },
-    { code: "INF 43", name: "Software Engineering" },
-    { code: "STATS 67", name: "Probability & Statistics" },
-    { code: "MATH 3A", name: "Linear Algebra" },
+interface CourseGroup {
+    area: string;
+    courses: { code: string; name: string }[];
+}
+
+// Grouped by area, as AP_GROUPS is by subject, so the depth in AI shows before any course is read.
+const COURSE_GROUPS: CourseGroup[] = [
+    {
+        area: "AI & Machine Learning",
+        courses: [
+            { code: "CS 171", name: "Artificial Intelligence" },
+            { code: "CS 178", name: "Machine Learning & Data Mining" },
+            { code: "CS 175", name: "Project in AI" },
+            { code: "CS 177", name: "Probability in CS" },
+            { code: "CS 121", name: "Information Retrieval" },
+        ],
+    },
+    {
+        area: "Algorithms & Systems",
+        courses: [
+            { code: "CS 161", name: "Algorithm Design & Analysis" },
+            { code: "CS 165", name: "Project in Algorithms & Data Structures" },
+            { code: "CS 122A", name: "Data Management" },
+            { code: "CS 143A", name: "Operating Systems" },
+            { code: "ICS 46", name: "Data Structures & Analysis" },
+        ],
+    },
+    {
+        area: "Software & Design",
+        courses: [
+            { code: "INF 131", name: "Human-Computer Interaction" },
+            { code: "INF 43", name: "Software Engineering" },
+            { code: "ICS 45C", name: "Programming in C/C++" },
+        ],
+    },
+    {
+        area: "Math",
+        courses: [
+            { code: "STATS 67", name: "Probability & Statistics" },
+            { code: "MATH 3A", name: "Linear Algebra" },
+        ],
+    },
 ];
 
 // The header's pills. Outlined: a plain fact or document, such as the GPA, the transcript or the "Up next"
@@ -99,6 +128,7 @@ const AP_GROUPS: ApGroup[] = [
 ];
 
 // The bars derive their count and teaser from the arrays above, so neither can drift from its panel.
+const COURSES = COURSE_GROUPS.flatMap((group) => group.courses);
 const COURSE_TEASER = COURSES.map((course) => course.name).join(" · ");
 const AP_COUNT = AP_GROUPS.reduce((n, group) => n + group.courses.length, 0);
 const AP_TEASER = AP_GROUPS.map((group) => group.subject).join(" · ");
@@ -182,6 +212,14 @@ const PlannedCard = ({ eyebrow, degree, meta, status }: PlannedStudy) => (
     </StaggerItem>
 );
 
+/** Names a group inside a card's panel. Global h1–h6 rules are unlayered, so the inner span carries the style
+ *  rather than the heading. fg-soft, not fg-muted (3.0:1 on white): this is what tells the groups apart. */
+const PanelLabel = ({ children }: { children: ReactNode }) => (
+    <h4 className="mb-2">
+        <span className="text-xs font-medium tracking-widest uppercase text-fg-soft">{children}</span>
+    </h4>
+);
+
 /** One school: the header every card shares, then a full-width bar that opens a panel beneath it.
  *  Each card owns its `open`, so both can be open at once and neither closes the other. */
 const SchoolCard = ({ school, degree, specialization, meta, pills, label, count, teaser, children }: SchoolCardProps) => {
@@ -205,8 +243,8 @@ const SchoolCard = ({ school, degree, specialization, meta, pills, label, count,
                 className="group w-full flex items-center gap-2 sm:gap-3 px-8 md:px-10 py-4 border-t border-line text-left cursor-pointer hover:bg-accent/5 outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
             >
                 <BookOpen aria-hidden size={16} className="text-accent shrink-0" />
-                {/* Not shrink-0: at 320px the label wraps to two lines instead of pushing the chevron out of the
-                    card. gap-2 on phones is what keeps "RELEVANT COURSEWORK · 12" on one line at 360 and 375. */}
+                {/* Not shrink-0: up to 360px the label wraps to two lines instead of pushing the chevron out of the
+                    card. gap-2 on phones is what keeps "RELEVANT COURSEWORK · 15" on one line at 375. */}
                 <span className="text-xs font-medium tracking-widest uppercase text-fg-soft group-hover:text-accent transition-colors">
                     {label} · {count}
                 </span>
@@ -279,7 +317,7 @@ export const Education = () => (
                             {/* GPA pill */}
                             <div className={OUTLINE_PILL}>
                                 <span className="w-1.5 h-1.5 rounded-full bg-accent-warm shrink-0" />
-                                GPA 3.92
+                                GPA 3.93
                             </div>
 
                             {/* Dean's Honor List pill */}
@@ -306,23 +344,24 @@ export const Education = () => (
                     teaser={COURSE_TEASER}
                 >
                     {/* Mounts on click, so it animates on its own rather than waiting for the viewport guard */}
-                    <StaggerGroup immediate className="flex flex-wrap gap-3" stagger={STAGGER.chips}>
-                        {COURSES.map((course) => (
-                            // transition-colors, not -all: a CSS transition on transform would fight framer's
-                            // per-frame y writes, so the chip would fade in sitting low and catch up afterwards.
-                            <StaggerItem
-                                key={course.code}
-                                y={8}
-                                duration={DURATION.short}
-                                className="group flex items-center gap-2 px-4 py-2 border border-line bg-surface hover:border-accent/40 hover:bg-accent/5 transition-colors duration-300 cursor-default"
-                            >
-                                {/* nowrap: inside the card the chips are 64px narrower, so only the name may wrap */}
-                                <span className="whitespace-nowrap text-xs font-bold text-accent/80 group-hover:text-accent transition-colors">
-                                    {course.code}
-                                </span>
-                                <span className="text-sm text-fg-soft font-light">
-                                    {course.name}
-                                </span>
+                    <StaggerGroup immediate stagger={0.06} className="space-y-6">
+                        {COURSE_GROUPS.map((group) => (
+                            <StaggerItem key={group.area} y={8} duration={DURATION.short}>
+                                <PanelLabel>{group.area}</PanelLabel>
+                                <ul role="list" className="flex flex-wrap gap-3">
+                                    {group.courses.map((course) => (
+                                        <li
+                                            key={course.code}
+                                            className="group flex items-center gap-2 px-4 py-2 border border-line bg-surface hover:border-accent/40 hover:bg-accent/5 transition-colors duration-300 cursor-default"
+                                        >
+                                            {/* nowrap: inside the card the chips are 64px narrower, so only the name may wrap */}
+                                            <span className="whitespace-nowrap text-xs font-bold text-accent/80 group-hover:text-accent transition-colors">
+                                                {course.code}
+                                            </span>
+                                            <span className="text-sm text-fg-soft font-light">{course.name}</span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </StaggerItem>
                         ))}
                     </StaggerGroup>
@@ -348,13 +387,7 @@ export const Education = () => (
                         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                             {AP_GROUPS.map((group) => (
                                 <StaggerItem key={group.subject} y={8} duration={DURATION.short}>
-                                    {/* Global h1–h6 rules are unlayered, so style the inner span rather than the heading */}
-                                    <h4 className="mb-2">
-                                        {/* fg-soft, not fg-muted (3.0:1 on white): this is what tells the columns apart */}
-                                        <span className="text-xs font-medium tracking-widest uppercase text-fg-soft">
-                                            {group.subject}
-                                        </span>
-                                    </h4>
+                                    <PanelLabel>{group.subject}</PanelLabel>
                                     {/* role="list": Safari drops the list semantics of a list preflight has unstyled */}
                                     <ul role="list">
                                         {group.courses.map((course) => (

@@ -35,6 +35,8 @@ import {
     SiReact,
     SiNodedotjs,
     SiClaude,
+    SiFigma,
+    SiNumpy,
 } from "react-icons/si";
 import {
     ScanEye,
@@ -54,6 +56,11 @@ import {
     Waypoints,
     DraftingCompass,
     FlaskConical,
+    MousePointerClick,
+    AppWindow,
+    UsersRound,
+    ClipboardCheck,
+    FileText,
 } from "lucide-react";
 
 type IconComp = ComponentType<{ size?: number; className?: string; color?: string }>;
@@ -71,6 +78,7 @@ const TECH: Record<string, Entry> = {
     "Next.js": { Icon: SiNextdotjs, color: "#0C2340", darkColor: "#FDF8F0" },
     "Firebase": { Icon: SiFirebase, color: "#FFA000" },
     "Tailwind": { Icon: SiTailwindcss, color: "#06B6D4" },
+    "NumPy": { Icon: SiNumpy, color: "#013243", darkColor: "#4DABCF" },
     "PyTorch": { Icon: SiPytorch, color: "#EE4C2C" },
     "OpenCV": { Icon: SiOpencv, color: "#5C3EE8", darkColor: "#A78BFA" },
     "TensorFlow": { Icon: SiTensorflow, color: "#FF6F00" },
@@ -100,6 +108,7 @@ const TECH: Record<string, Entry> = {
     "React": { Icon: SiReact, color: "#087EA4", darkColor: "#61DAFB" },
     "Node.js": { Icon: SiNodedotjs, color: "#3C873A", darkColor: "#7BC96F" },
     "Claude": { Icon: SiClaude, color: "#C15F3C", darkColor: "#E08A6B" },
+    "Figma": { Icon: SiFigma, color: "#F24E1E" },
     // Gemma has no brand mark in Simple Icons — a generic glyph beats borrowing Gemini's.
     "Gemma": { Icon: Gem, color: "#4285F4", darkColor: "#7DA2F0" },
 
@@ -117,6 +126,11 @@ const TECH: Record<string, Entry> = {
     // Playwright has no brand mark in Simple Icons; a test-tube glyph says "browser tests".
     "Playwright": { Icon: FlaskConical, color: "#6B2C91", darkColor: "#F4B942" },
     "Embeddings": { Icon: Waypoints, color: "#6B2C91", darkColor: "#F4B942" },
+    "Human-Computer Interaction": { Icon: MousePointerClick, color: "#6B2C91", darkColor: "#F4B942" },
+    "Prototyping": { Icon: AppWindow, color: "#6B2C91", darkColor: "#F4B942" },
+    "User Personas": { Icon: UsersRound, color: "#6B2C91", darkColor: "#F4B942" },
+    "Usability Testing": { Icon: ClipboardCheck, color: "#6B2C91", darkColor: "#F4B942" },
+    "Product Specs": { Icon: FileText, color: "#6B2C91", darkColor: "#F4B942" },
 };
 
 const FALLBACK: Entry = { Icon: Cpu, color: "#6B2C91", darkColor: "#F4B942" };
