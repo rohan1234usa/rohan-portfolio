@@ -1,12 +1,12 @@
 "use client";
 
 import { ReactNode } from "react";
-import { Code2, BrainCircuit, Database, Wrench } from "lucide-react";
+import { Code2, BrainCircuit, Database, PenTool, Wrench } from "lucide-react";
 import { motion } from "framer-motion";
 import { TechIcon } from "./TechIcon";
 import { Reveal } from "./motion/Reveal";
 import { StaggerGroup, StaggerItem } from "./motion/StaggerGroup";
-import { EASE_OUT_QUAD, VIEWPORT } from "./motion/tokens";
+import { EASE_OUT_QUAD, STAGGER, VIEWPORT } from "./motion/tokens";
 
 interface SkillOne {
     title: string;
@@ -22,7 +22,7 @@ const SkillColumn = ({ title, icon, skills }: SkillOne) => (
             </div>
             <h3 className="font-semibold text-base text-fg font-display">{title}</h3>
         </div>
-        <StaggerGroup className="flex flex-wrap gap-2" stagger={0.035}>
+        <StaggerGroup className="flex flex-wrap gap-2" stagger={STAGGER.chips}>
             {skills.map((s, i) => (
                 <motion.span
                     key={i}
@@ -46,6 +46,7 @@ export const Skills = () => {
         languages: ["Python", "Dart", "TypeScript", "C++", "Java", "Kotlin", "SQL", "JavaScript", "C#"],
         ai_cv: [
             "PyTorch",
+            "NumPy",
             "YOLOv8",
             "OpenCV",
             "Computational Geometry",
@@ -60,6 +61,7 @@ export const Skills = () => {
             "TensorFlow",
         ],
         tools: ["Flutter", "Next.js", "Firebase", "Cloud Functions", "Docker", "AWS", "GCP", "FastAPI", "PostgreSQL", "MongoDB", "Vertex AI", "Unreal Engine"],
+        design: ["Human-Computer Interaction", "Figma", "Prototyping", "User Personas", "Usability Testing", "Product Specs"],
     };
 
     return (
@@ -80,7 +82,7 @@ export const Skills = () => {
                         className="w-full h-px bg-line"
                     />
                 </Reveal>
-                <StaggerGroup className="grid md:grid-cols-3 gap-8" stagger={0.12}>
+                <StaggerGroup className="grid md:grid-cols-2 gap-8" stagger={0.12}>
                     <SkillColumn
                         title="Languages"
                         icon={<Code2 size={20} />}
@@ -95,6 +97,11 @@ export const Skills = () => {
                         title="Engineering"
                         icon={<Database size={20} />}
                         skills={SKILLS.tools}
+                    />
+                    <SkillColumn
+                        title="Product & Design"
+                        icon={<PenTool size={20} />}
+                        skills={SKILLS.design}
                     />
                 </StaggerGroup>
             </div>

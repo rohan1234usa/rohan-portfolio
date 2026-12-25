@@ -41,7 +41,7 @@ export const Hero = () => {
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium tracking-wide text-fg-soft border-b border-line-strong">
                             CS @ UC Irvine
                             <span className="w-1.5 h-1.5 rounded-full bg-accent-warm"></span>
-                            GPA 3.92
+                            GPA 3.93
                         </div>
                         <AvailabilityBadge />
                     </StaggerItem>
